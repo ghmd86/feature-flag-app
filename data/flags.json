@@ -1,0 +1,13 @@
+{
+    "flags": {
+        "new-checkout": {
+            "key": "new-checkout",
+            "description": "Redesigned checkout flow for web.",
+            "enabled": false,
+            "version": 1,
+            "createdAt": "2026-11-27T23:10:01.885Z",
+            "updatedAt": "2026-11-27T23:10:01.885Z"
+        }
+    },
+    "audit": []
+}
