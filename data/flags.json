@@ -4,25 +4,25 @@
             "key": "new-checkout",
             "description": "Redesigned checkout flow for web.",
             "enabled": true,
-            "version": 2,
+            "version": 4,
             "createdAt": "2026-11-27T23:10:01.885Z",
-            "updatedAt": "2026-11-29T00:03:44.520Z"
+            "updatedAt": "2026-11-29T00:09:29.307Z"
         },
         "test-flag": {
             "key": "test-flag",
             "description": "Flag is tested",
-            "enabled": false,
-            "version": 1,
+            "enabled": true,
+            "version": 2,
             "createdAt": "2026-11-29T00:02:52.430Z",
-            "updatedAt": "2026-11-29T00:02:52.430Z"
+            "updatedAt": "2026-11-29T00:09:30.832Z"
         },
         "enabled-by-default": {
             "key": "enabled-by-default",
             "description": "test",
-            "enabled": true,
-            "version": 3,
+            "enabled": false,
+            "version": 4,
             "createdAt": "2026-11-29T00:03:10.382Z",
-            "updatedAt": "2026-11-29T00:03:14.378Z"
+            "updatedAt": "2026-11-29T00:09:29.903Z"
         }
     },
     "audit": [
@@ -77,6 +77,62 @@
             "actor": "tester",
             "at": "2026-11-29T00:03:44.520Z",
             "requestId": "2cbd32f4-8e56-40be-a3ce-4239ecef63e2",
+            "changes": {
+                "enabled": {
+                    "from": false,
+                    "to": true
+                }
+            }
+        },
+        {
+            "id": "27a80b65-9d6e-4bc0-aaeb-827e8fa8897a",
+            "flagKey": "new-checkout",
+            "action": "disabled",
+            "actor": "tester",
+            "at": "2026-11-29T00:09:28.648Z",
+            "requestId": "7d491a30-84c8-44c6-bcf2-41623e24d60e",
+            "changes": {
+                "enabled": {
+                    "from": true,
+                    "to": false
+                }
+            }
+        },
+        {
+            "id": "de46e6ed-2ea1-429b-9882-a3648d0a0706",
+            "flagKey": "new-checkout",
+            "action": "enabled",
+            "actor": "tester",
+            "at": "2026-11-29T00:09:29.307Z",
+            "requestId": "11c03771-f545-4367-841f-1e6ee9e3ae67",
+            "changes": {
+                "enabled": {
+                    "from": false,
+                    "to": true
+                }
+            }
+        },
+        {
+            "id": "1e0e111e-3de6-4866-a014-0beb7124f20e",
+            "flagKey": "enabled-by-default",
+            "action": "disabled",
+            "actor": "tester",
+            "at": "2026-11-29T00:09:29.903Z",
+            "requestId": "754f2ef5-412b-4a28-8a72-755bd4736958",
+            "changes": {
+                "enabled": {
+                    "from": true,
+                    "to": false
+                }
+            }
+        },
+        {
+            "id": "9fe2c865-2cc4-436c-bfc9-f5e5bff14571",
+            "flagKey": "test-flag",
+            "action": "enabled",
+            "actor": "tester",
+            "at": "2026-11-29T00:09:30.832Z",
+            "requestId": "be87db76-7009-42d2-b0c5-b712f7633858",
             "changes": {
                 "enabled": {
                     "from": false,

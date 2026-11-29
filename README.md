@@ -21,6 +21,13 @@ npm run dev      # API on http://localhost:3000, UI via Vite (proxies /api)
 
 Open the URL Vite prints (usually http://localhost:5173).
 
+To run a production build:
+
+```sh
+npm run build
+npm start        # serves the API from dist/
+```
+
 | Script          | What it does                                   |
 | --------------- | ---------------------------------------------- |
 | `npm run dev`   | Run API and UI together with hot reload        |
@@ -57,3 +64,26 @@ src/
   shared/   Types used by both
 data/       Flag storage (JSON)
 ```
+
+## Decisions and tradeoffs
+- **Optimistic  concurrency with a `version` field**
+Toggling a flag is a high-impact action. If two people edit the same flag, the second write gets a `409` that includes the current state, instead of silently overwriting the first
+
+- **Audit log from day one.** "Who turned this on?" is the first question asked in an incident.
+
+- **Observability.** pino writes structured JSON logs with the request ID on every line. Domain events (`flag created`, `flag updated` with the change details) are logged as well as access logs.
+
+- **Storage is a JSON file behind an interface.**
+
+- **Search is client-side in the UI.**
+
+## If I had another day
+1. **Environment** Create dev/staging/prod, so a flag has a state per env.
+
+2. **Event History** Add UI interface to display the flag change history.
+
+3. **Database persistence** Instead of storing the flag and audit information in a json file I would use actual database.
+
+4. Pagination and server-side searc once the list gets long.
+
+5. Delete functionality.
