@@ -80,12 +80,10 @@ Toggling a flag is a high-impact action. If two people edit the same flag, the s
 ## If I had another day
 1. **Environment** Create dev/staging/prod, so a flag has a state per env.
 
-2. **Event History** Add UI interface to display the flag change history.
+2. **Database persistence** Instead of storing the flag and audit information in a json file I would use actual database.
 
-3. **Database persistence** Instead of storing the flag and audit information in a json file I would use actual database.
+3. Pagination and server-side searc once the list gets long.
 
-4. Pagination and server-side searc once the list gets long.
+4. Delete or archive a flag.
 
-5. Delete functionality.
-
-6. Write Unit test cases.
+5. Write Unit test cases.

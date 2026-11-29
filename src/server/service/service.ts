@@ -38,6 +38,11 @@ export class FlagService {
         return flag;
     }
 
+     async getHistory(key: string): Promise<AuditEvent[]> {
+        await this.get(key); // 404 if the flag doesn't exist
+        return this.store.getHistory(key);
+    }
+
     async create(input: Required<CreateFlagRequest>, ctx: ChangeContext): Promise<Flag> {
         const at = this.now().toISOString();
         const flag: Flag = {

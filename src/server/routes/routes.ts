@@ -16,6 +16,11 @@ export function flagRoutes(service: FlagService): express.Router {
         res.json({ data: await service.get(key) });
     });
 
+     router.get('/:key/history', async (req, res) => {
+        const key = parse(flagKeySchema, req.params.key);
+        res.json({ data: await service.getHistory(key) });
+    });
+
     router.post('/', async (req, res) => {
         const input = parse(createFlagSchema, req.body);
         const ctx = changeContext(req);

@@ -1,4 +1,4 @@
-import type { CreateFlagRequest, Flag, Problem, UpdateFlagRequest } from "../../shared/types";
+import type { AuditEvent, CreateFlagRequest, Flag, Problem, UpdateFlagRequest } from "../../shared/types";
 
 export class ApiError extends Error {
     constructor(readonly status: number, readonly problem: Problem) {
@@ -37,6 +37,8 @@ export function createAPI(getActor: () => string) {
         listFlags: () => request<Flag[]>('/api/flags', getActor()),
         createFlag: (input: CreateFlagRequest) =>
             request<Flag>('/api/flags', getActor(), { method: 'POST', body: JSON.stringify(input) }),
+        getHistory: (key: string) =>
+            request<AuditEvent[]>(`/api/flags/${encodeURIComponent(key)}/history`, getActor()),
         updateFlag: (key: string, patch: UpdateFlagRequest) =>
             request<Flag>(`/api/flags/${encodeURIComponent(key)}`, getActor(), { method: 'PATCH', body: JSON.stringify(patch) }),
     };

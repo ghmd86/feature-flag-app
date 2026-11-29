@@ -5,6 +5,8 @@ import { dirname } from "node:path";
 export interface FlagStore {
     list(): Promise<Flag[]>;
     get(key: string): Promise<Flag | null>;
+
+    getHistory(key: string): Promise<AuditEvent[]>;
     /** false if the key already exists */
     create(flag: Flag, event: AuditEvent): Promise<boolean>;
     /** false if the flag is missing or its version != expectedVersion */
@@ -23,6 +25,7 @@ export class JSONFileFlagStore implements FlagStore {
 
     constructor(private readonly filePath?: string) { }
 
+
     static async open(filePath: string): Promise<JSONFileFlagStore> {
         const store = new JSONFileFlagStore(filePath);
         const loaded = filePath ? await readSnapshot(filePath) : undefined;
@@ -39,6 +42,10 @@ export class JSONFileFlagStore implements FlagStore {
     async get(key: string): Promise<Flag | null> {
         const flag = this.data.flags[key];
         return flag ? clone(flag) : null;
+    }
+
+    getHistory(key: string): Promise<AuditEvent[]> {
+        return Promise.resolve(this.data.audit.filter((event) => event.flagKey === key).sort((a, b) => b.at.localeCompare(a.at)).map(clone));  
     }
 
     async create(flag: Flag, event: AuditEvent): Promise<boolean> {

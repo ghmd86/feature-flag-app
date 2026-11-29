@@ -19,10 +19,10 @@
         "enabled-by-default": {
             "key": "enabled-by-default",
             "description": "test",
-            "enabled": false,
-            "version": 4,
+            "enabled": true,
+            "version": 7,
             "createdAt": "2026-11-29T00:03:10.382Z",
-            "updatedAt": "2026-11-29T00:09:29.903Z"
+            "updatedAt": "2026-11-29T06:53:37.212Z"
         }
     },
     "audit": [
@@ -133,6 +133,48 @@
             "actor": "tester",
             "at": "2026-11-29T00:09:30.832Z",
             "requestId": "be87db76-7009-42d2-b0c5-b712f7633858",
+            "changes": {
+                "enabled": {
+                    "from": false,
+                    "to": true
+                }
+            }
+        },
+        {
+            "id": "3312f85d-be9f-4d64-aafc-cc5189d1b534",
+            "flagKey": "enabled-by-default",
+            "action": "enabled",
+            "actor": "Taher",
+            "at": "2026-11-29T06:53:24.446Z",
+            "requestId": "d0b3c073-457e-4afc-8977-511e887a3b36",
+            "changes": {
+                "enabled": {
+                    "from": false,
+                    "to": true
+                }
+            }
+        },
+        {
+            "id": "3282d94f-94bf-4bfd-9ba1-9af376941375",
+            "flagKey": "enabled-by-default",
+            "action": "disabled",
+            "actor": "Taher",
+            "at": "2026-11-29T06:53:35.379Z",
+            "requestId": "0f3134cf-89b5-42d0-a676-d98ffad20afa",
+            "changes": {
+                "enabled": {
+                    "from": true,
+                    "to": false
+                }
+            }
+        },
+        {
+            "id": "9b4d13b6-78b4-4e63-9827-b442f1370aec",
+            "flagKey": "enabled-by-default",
+            "action": "enabled",
+            "actor": "Taher",
+            "at": "2026-11-29T06:53:37.212Z",
+            "requestId": "666f55b5-cc41-40ec-833f-48b28596cef5",
             "changes": {
                 "enabled": {
                     "from": false,

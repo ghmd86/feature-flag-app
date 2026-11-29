@@ -3,6 +3,7 @@ import type { Flag } from '../shared/types.js';
 import { ApiError, createAPI, describeError } from './lib/api.js';
 import { FlagTable } from './component/FlagTable.js';
 import { CreateFlagForm } from './component/CreateFlagForm.js';
+import { HistoryPanel } from './component/HistoryPanel.js';
 
 const ACTOR_KEY = "feature-flags.actor";
 type StatusFilter = "all" | "on" | "off";
@@ -12,6 +13,7 @@ export function App() {
     const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
     const [pending, setPending] = useState<ReadonlySet<string>>(new Set());
     const [historyKey, setHistoryKey] = useState<string>();
+    const closeHistory = useCallback(() => setHistoryKey(undefined), []);
     const [flags, setFlags] = useState<Flag[]>([]);
     const [actor, setActor] = useState(() =>
     (readStorage(ACTOR_KEY) || 'anonymous')
@@ -33,6 +35,7 @@ export function App() {
                 (!q || f.key.includes(q) || f.description.toLowerCase().includes(q)),
         );
     }, [flags, query, statusFilter]);
+    const historyFlag = flags.find((f) => f.key === historyKey);
 
 
     const replace = (flag: Flag) => setFlags((fs) => fs.map((f) => (f.key === flag.key ? flag : f)));
@@ -87,7 +90,7 @@ export function App() {
                 </label>
             </header>
             <p role="status" aria-live="polite" className="announcement">{announcement}</p>
-            <main id="main" className="app-main">
+            <main id="main" className={historyFlag ? "app-main with-history" : "app-main"}>
                 <CreateFlagForm
                     api={api}
                     onCreated={(flag) => {
@@ -131,10 +134,11 @@ export function App() {
                             pendingKeys={pending}
                             selectedKey={historyKey}
                             onToggle={(f) => void handleToggle(f)}
-                            onShowHistory={(f) => setHistoryKey(f.key)}
+                            onShowHistory={(f) => setHistoryKey((k) => (k === f.key ? undefined : f.key))}
                         />
                     )}
                 </section>
+                {historyFlag && <HistoryPanel api={api} flag={historyFlag} onClose={closeHistory} />}
             </main>
         </>
 
