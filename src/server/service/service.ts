@@ -13,6 +13,12 @@ export interface ChangeContext {
     requestId: string;
 }
 
+export interface UpdateResult {
+    flag: Flag;
+    /** empty if the update was a no-op */
+    changes: NonNullable<AuditEvent["changes"]>;
+}
+
 export class FlagService {
 
     constructor(private readonly store: FlagStore,
@@ -47,7 +53,7 @@ export class FlagService {
         return flag;
     }
 
-    async update(key: string, patch: UpdateFlagRequest, ctx: ChangeContext): Promise<Flag> {
+    async update(key: string, patch: UpdateFlagRequest, ctx: ChangeContext): Promise<UpdateResult> {
         const current = await this.get(key);
         if (current.version !== patch.version) {
             throw new ConflictError(
@@ -64,7 +70,7 @@ export class FlagService {
             changes.description = { from: current.description, to: patch.description };
         }
         // nothing changed
-        if (Object.keys(changes).length === 0) return current;
+        if (Object.keys(changes).length === 0) return { flag: current, changes };
 
         const at = this.now().toISOString();
         const next: Flag = {
@@ -87,7 +93,7 @@ export class FlagService {
             const latest = await this.store.get(key);
             throw new ConflictError(`Flag "${key}" was changed by someone else.`, latest ?? undefined);
         }
-        return next;
+        return { flag: next, changes };
     }
 
     private event(flagKey: string, action: AuditAction, at: string, ctx: ChangeContext): AuditEvent {

@@ -18,14 +18,21 @@ export function flagRoutes(service: FlagService): express.Router {
 
     router.post('/', async (req, res) => {
         const input = parse(createFlagSchema, req.body);
-        const flag = await service.create(input, changeContext(req));
+        const ctx = changeContext(req);
+        const flag = await service.create(input, ctx);
+        req.log.info({ flagKey: flag.key, enabled: flag.enabled, actor: ctx.actor }, 'flag created');
         res.status(201).location(`/api/flags/${flag.key}`).json({ data: flag });
     });
 
     router.patch('/:key', async (req, res) => {
         const key = parse(flagKeySchema, req.params.key);
         const patch = parse(updateFlagSchema, req.body);
-        res.json({ data: await service.update(key, patch, changeContext(req)) });
+        const ctx = changeContext(req);
+        const { flag, changes } = await service.update(key, patch, ctx);
+        if (Object.keys(changes).length > 0) {
+            req.log.info({ flagKey: key, version: flag.version, actor: ctx.actor, changes }, 'flag updated');
+        }
+        res.json({ data: flag });
     });
 
     return router;
