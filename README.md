@@ -87,3 +87,5 @@ Toggling a flag is a high-impact action. If two people edit the same flag, the s
 4. Pagination and server-side searc once the list gets long.
 
 5. Delete functionality.
+
+6. Write Unit test cases.
