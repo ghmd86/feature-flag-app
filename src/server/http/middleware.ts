@@ -22,7 +22,6 @@ export function requestLogger(logger: Logger): RequestHandler {
             return 'info';
         },
 
-        // Keep access logs clean by only logging the request and response objects, without the body or other sensitive information.    
         serializers: {
             req: (req) => ({
                 method: req.method,

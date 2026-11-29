@@ -3,11 +3,86 @@
         "new-checkout": {
             "key": "new-checkout",
             "description": "Redesigned checkout flow for web.",
+            "enabled": true,
+            "version": 2,
+            "createdAt": "2026-11-27T23:10:01.885Z",
+            "updatedAt": "2026-11-29T00:03:44.520Z"
+        },
+        "test-flag": {
+            "key": "test-flag",
+            "description": "Flag is tested",
             "enabled": false,
             "version": 1,
-            "createdAt": "2026-11-27T23:10:01.885Z",
-            "updatedAt": "2026-11-27T23:10:01.885Z"
+            "createdAt": "2026-11-29T00:02:52.430Z",
+            "updatedAt": "2026-11-29T00:02:52.430Z"
+        },
+        "enabled-by-default": {
+            "key": "enabled-by-default",
+            "description": "test",
+            "enabled": true,
+            "version": 3,
+            "createdAt": "2026-11-29T00:03:10.382Z",
+            "updatedAt": "2026-11-29T00:03:14.378Z"
         }
     },
-    "audit": []
+    "audit": [
+        {
+            "id": "5bf97f14-1af2-4299-b9aa-29424276a0fb",
+            "flagKey": "test-flag",
+            "action": "created",
+            "actor": "anonymous",
+            "at": "2026-11-29T00:02:52.430Z",
+            "requestId": "2f32cb26-598b-4ac9-a7d5-0737ec0b582c"
+        },
+        {
+            "id": "4c29d477-a977-44a5-aa92-a96f461cc7cf",
+            "flagKey": "enabled-by-default",
+            "action": "created",
+            "actor": "anonymous",
+            "at": "2026-11-29T00:03:10.382Z",
+            "requestId": "c010df89-e959-485b-b50d-28f9a1dbc3ee"
+        },
+        {
+            "id": "6514db8b-b7d0-433e-b4a4-6a93e3f75223",
+            "flagKey": "enabled-by-default",
+            "action": "disabled",
+            "actor": "anonymous",
+            "at": "2026-11-29T00:03:13.386Z",
+            "requestId": "ddc07636-32de-48e5-840e-2420f5b0cb6e",
+            "changes": {
+                "enabled": {
+                    "from": true,
+                    "to": false
+                }
+            }
+        },
+        {
+            "id": "e9cf88af-f4e6-446f-b02c-b13237ce2afe",
+            "flagKey": "enabled-by-default",
+            "action": "enabled",
+            "actor": "anonymous",
+            "at": "2026-11-29T00:03:14.378Z",
+            "requestId": "a767f86d-b30c-40e1-97de-4e47ee01bbab",
+            "changes": {
+                "enabled": {
+                    "from": false,
+                    "to": true
+                }
+            }
+        },
+        {
+            "id": "0dc4b55a-cf8e-46ad-ba08-570a4bf49929",
+            "flagKey": "new-checkout",
+            "action": "enabled",
+            "actor": "tester",
+            "at": "2026-11-29T00:03:44.520Z",
+            "requestId": "2cbd32f4-8e56-40be-a3ce-4239ecef63e2",
+            "changes": {
+                "enabled": {
+                    "from": false,
+                    "to": true
+                }
+            }
+        }
+    ]
 }

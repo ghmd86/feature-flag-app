@@ -1,9 +1,8 @@
 export interface Flag {
-    /** Stable, URL-safe identifier used by application code, e.g. `new-checkout`. */
     key: string;
     description: string;
     enabled: boolean;
-    /** Incremented on every change; used for optimistic concurrency control. */
+    /** bumped on every change */
     version: number;
     createdAt: string;
     updatedAt: string;
@@ -17,9 +16,7 @@ export interface AuditEvent {
     action: AuditAction;
     actor: string;
     at: string;
-    /** Ties the change back to the request (and its log lines) that made it. */
     requestId: string;
-    /** Description before/after, when it changed. */
     changes?: Record<string, { from: unknown; to: unknown }>;
 }
 
@@ -27,4 +24,19 @@ export interface CreateFlagRequest {
   key: string;
   description?: string;
   enabled?: boolean;
+}
+
+export interface UpdateFlagRequest {
+  version: number;
+  enabled?: boolean;
+  description?: string;
+}
+
+export interface Problem {
+  title: string;
+  status: number;
+  detail?: string;
+  errors?: Record<string, string[]>;
+  /** set on 409 */
+  current?: Flag;
 }
